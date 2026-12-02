@@ -27,3 +27,12 @@ python3 -m unittest discover -s tests -v
 ## Scope
 
 This prototype uses regular expressions, not a trained AI model. It runs locally, does not send prompts anywhere, and does not guarantee that all sensitive data will be detected. The CLI accepts single-line prompts; the scanner also supports multiline strings. Avoid entering real secrets into terminal history or logs. Future work: context-aware local model, Arabic patterns, and a web interface.
+
+## Supported patterns
+
+- Email addresses and PEM private keys
+- Labeled passwords, API keys and tokens, including quoted values
+- Saudi mobile numbers
+- Selected Arabic credential labels
+
+Pattern matching can miss sensitive data or produce false positives. Always review the output.
