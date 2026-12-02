@@ -36,3 +36,9 @@ This prototype uses regular expressions, not a trained AI model. It runs locally
 - Selected Arabic credential labels
 
 Pattern matching can miss sensitive data or produce false positives. Always review the output.
+
+## Browser demo
+
+A dependency-free browser interface is available in [`docs/`](docs/). Serve it locally with `python3 -m http.server 8000 --directory docs`, then open `http://localhost:8000`. Use synthetic examples only. To publish it, configure GitHub Pages to deploy from the main branch's `/docs` folder. The JavaScript implementation mirrors the main detection categories but is not guaranteed to match Python's Unicode behavior.
+
+Run browser-engine tests with `node docs/app.test.cjs`.
