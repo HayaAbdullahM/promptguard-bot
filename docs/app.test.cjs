@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const { redact } = require("./app.js");
+assert.equal(redact("Contact demo@example.com").text, "Contact [EMAIL REDACTED]");
+assert.equal(redact('password="two words"').text, "[SECRET REDACTED]");
+assert.equal(redact("Call +966 50 123 4567").text, "Call [SAUDI_MOBILE REDACTED]");
+assert.equal(redact("كلمة المرور: example123").text, "[ARABIC_SECRET REDACTED]");
+assert.equal(redact("-----BEGIN PRIVATE KEY-----\nexample\n-----END PRIVATE KEY-----").text, "[PRIVATE_KEY REDACTED]");
+assert.equal(redact("Explain Python").findings.length, 0);
+assert.equal(redact("a@example.com b@example.com").findings[0].count, 2);
+assert.equal(redact('password="demo@example.com"').text, "[SECRET REDACTED]");
+console.log("8 browser-engine assertions passed");
